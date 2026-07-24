@@ -9,19 +9,13 @@ Main design
    one-standard-error (1-SE) rule:
        choose the SMALLEST M whose mean score is within 1 SE of the best M.
    This prevents an isolated large-M spike from automatically winning.
-3. age, sex, and edu are mandatory, unpenalized covariates together with
-   baseline CL. Proteins are the penalized block.
-4. Protein preprocessing, covariate adjustment, protein ranking, M selection,
+3. Protein preprocessing, covariate adjustment, protein ranking, M selection,
    and alpha selection are all re-fitted inside each inner-training fold.
-5. Marker overlap is calculated only AFTER the two models independently select
+4. Marker overlap is calculated only AFTER the two models independently select
    M. Overlap never influences M selection.
 
 Expected interpretation
 -----------------------
-If the repeated inner-CV curves support baselineCL M=10 and deltaCL M=30,
-this script will select 10 and 30 automatically. If it selects something else,
-the data do not support 10/30 under the declared rule and the values should not
-be overridden merely to create marker overlap.
 """
 
 from __future__ import annotations
@@ -78,10 +72,10 @@ MODEL_SPECS = {
         "selection_metric": "spearman",
     },
     "deltaCL": {
-        "data_fn": "delta_apoe_nopc1.csv",
+        "data_fn": "delta_noapoe_nopc1.csv",
         "baseline_col": "CL",
         "target_col": "CL_Change",
-        "screening": "pearson",
+        "screening": "spearman",
         "selection_metric": "spearman",
     },
     "baselineMMSE": {
@@ -95,7 +89,7 @@ MODEL_SPECS = {
         "data_fn": "delta_noapoe_nopc1.csv",
         "baseline_col": "MMSE",
         "target_col": "MMSE_Change",
-        "screening": "pearson",
+        "screening": "spearman",
         "selection_metric": "spearman",
     },
 }
