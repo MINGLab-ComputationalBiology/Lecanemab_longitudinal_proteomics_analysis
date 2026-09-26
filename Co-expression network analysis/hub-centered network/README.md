@@ -143,25 +143,6 @@ Node treatment status uses nominal `P <= 0.05` and the sign of `Raw_Beta`; it do
 
 ```bash
 Rscript plot_TREM2_horizontal_46.R
-# Optional alternate palette, using the same existing upstream outputs:
-Rscript plot_TREM2_horizontal_46.R --pastel
 ```
 
-Requires Step 4 edge classes and Step 5 node metadata. Outputs are placed in `TREM2_fullPFN_network_horizontal_46/` or `TREM2_fullPFN_network_horizontal_46_pastel/`. Each contains PDF/SVG/PNG/TIFF figures, node/edge source tables, and PDF text checks. The `46` filename refers to a 40:60 display allocation, not a 46-protein network.
-
-## 5. Tests and reruns
-
-```bash
-Rscript test_neighborhood.R
-```
-
-Tests union-neighborhood extraction, seed parsing, restrictions, and a small CoDiNA integration fixture. The full test requires `CoDiNA` and `data.table`; fixture files are created in R's temporary directory, not in the production output folders.
-
-`run_codina.R` refuses nonempty output directories. To rerun the whole workflow, use a fresh working copy containing the inputs, or explicitly archive the three existing CoDiNA output directories first. No script here deletes those production directories automatically. Downstream scripts can be rerun individually, but will overwrite outputs with the same names. To generate both palettes, run the final plotting script twice rather than rerunning the full pipeline.
-
-## 6. Scope and interpretation
-
-- The TREM2 plotting scripts reproduce a specific dataset: native neighborhoods have 14 CI proteins and 39 Post proteins, with 52 union proteins and 138 native union edges. The full-PFN display expects 162 edges: 62 shared, 48 CI+ only, and 52 Post only. Assertions and figure labels retain those values. A different dataset requires a separate analytical/figure update, not removal of the checks.
-- `Shared`, `CI+ only`, and `Post only` in the final network describe full-PFN edge presence on fixed nodes. They are distinct from CoDiNA `Phi` sign-based classes and from shared edges of native extracted neighborhoods.
-- Edge classes are descriptive, not differential-correlation hypothesis tests. Node treatment statistics come from a different paired analysis. Differences in ORA significance are not formal between-condition enrichment tests.
-- GO database versions, marker libraries, and PFN inputs affect reproducibility. Keep the exported checksums and session information.
+Requires Step 4 edge classes and Step 5 node metadata. Outputs are placed in `TREM2_fullPFN_network_horizontal_46/` 
